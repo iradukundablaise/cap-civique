@@ -8,6 +8,8 @@ self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(VERSION);
     await c.addAll(CORE);
+    // La nouvelle version remplace l'ancienne sans rien demander : elle sert dès la prochaine ouverture.
+    self.skipWaiting();
     // Les images sont mises en cache en arrière-plan : un échec n'empêche pas l'installation.
     await Promise.allSettled(IMAGES.map(u => c.add(u)));
   })());
@@ -19,8 +21,6 @@ self.addEventListener("activate", e => {
     await self.clients.claim();
   })());
 });
-
-self.addEventListener("message", e => { if (e.data === "skipWaiting") self.skipWaiting(); });
 
 self.addEventListener("fetch", e => {
   const req = e.request;

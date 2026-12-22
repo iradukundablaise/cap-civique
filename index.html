@@ -45,7 +45,6 @@ nav.main a[aria-current]{background:#fff;color:#141414}
 .tbtn{flex:none;min-width:44px;min-height:44px;border:2px solid #fff;border-radius:8px;background:transparent;color:#fff;font-weight:700;font-size:14px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px}.tbtn:hover{background:#ffffff1f}
 @media(max-width:1260px){#sync{display:none}}
 .tbtn[hidden]{display:none}
-#upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;background:var(--ink);color:var(--on);border-radius:10px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px #0005;max-width:calc(100% - 24px)}#upd button{min-height:40px;border:2px solid var(--on);border-radius:8px;background:transparent;color:var(--on);font-weight:700;padding:4px 12px}
 @media(max-width:700px){.tbtn{position:absolute;top:8px;right:18px}#installBtn{right:118px}header .wrap{position:relative}}
 @media(max-width:700px){header .wrap{padding-block:6px}nav.main{margin-left:0;width:100%}}
 </style>
@@ -137,7 +136,6 @@ dialog::backdrop{background:#0008}
 .qbar .b{height:22px;background:var(--c);border-radius:4px}
 footer{background:var(--bg2);padding:26px 0;font-size:14px;color:var(--mute);margin-top:30px}
 </style>
-<div id="upd" hidden><span>Une nouvelle version est disponible.</span><button id="updBtn" type="button">Mettre à jour</button></div>
 <dialog id="dlg"><h2 id="dlgT" style="font-size:20px"></h2><p id="dlgM"></p><div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="dlgNo">Annuler</button><button class="btn p" id="dlgYes">Confirmer</button></div></dialog>
 <footer><div class="wrap">Contenus issus du site officiel <a href="https://formation-civique.interieur.gouv.fr/">formation-civique.interieur.gouv.fr</a> (ministère de l'Intérieur), sous <a href="https://github.com/etalab/licence-ouverte/blob/master/LO.md">licence Etalab 2.0</a>, relevés le 20/12/2026. Application de révision non officielle.</div></footer>
 
@@ -393,13 +391,9 @@ function initSW(){
   try {
     if (!("serviceWorker" in navigator) || location.protocol !== "https:" && location.hostname !== "localhost") return;
     navigator.serviceWorker.register("sw.js").then(reg => {
-      const ask = w => { $("#upd").hidden = false; $("#updBtn").onclick = () => w.postMessage("skipWaiting"); };
-      if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
-      reg.addEventListener("updatefound", () => { const w = reg.installing; w.addEventListener("statechange", () => { if (w.state === "installed"){ if (navigator.serviceWorker.controller) ask(w); else { offlineReady = true; toast("Disponible hors connexion"); } } }); });
+      reg.addEventListener("updatefound", () => { const w = reg.installing; w.addEventListener("statechange", () => { if (w.state === "activated" && !offlineReady){ offlineReady = true; toast("Disponible hors connexion"); } }); });
       if (navigator.serviceWorker.controller) offlineReady = true;
     }).catch(() => {});
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded){ reloaded = true; location.reload(); } });
   } catch(e){}
 }
 

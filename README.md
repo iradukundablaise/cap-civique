@@ -25,7 +25,7 @@ Site statique, sans étape de build : il suffit de servir le dossier tel quel (G
 python3 outils/gen_sw.py
 ```
 
-L'appli affiche alors « Une nouvelle version est disponible » à ses utilisateurs.
+La nouvelle version s'installe en arrière-plan, sans message, et s'affiche à la prochaine ouverture de l'appli.
 
 ## Source et licence des contenus
 
