@@ -1,0 +1,19 @@
+{
+  "name": "Cap civique – révision de l'examen civique",
+  "short_name": "Cap civique",
+  "description": "Réviser l'examen civique avec les 227 fiches de la formation civique : parcours suivi, questions officielles, recherche et notes.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./#accueil",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#141414",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

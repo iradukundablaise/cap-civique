@@ -7,11 +7,25 @@ Application web de révision pour l'examen civique français (carte de séjour p
 - Questions officielles CSP et CR à cocher (« Je sais » / « À revoir »)
 - Recherche dans le texte des fiches, notes personnelles, mode clair ou sombre
 
+- Installable comme une application (téléphone, tablette, ordinateur) et utilisable hors connexion
+
 La progression est enregistrée dans le navigateur (localStorage). Réglages > « Copier ma progression » permet de la transférer d'un appareil à l'autre.
 
 ## Mise en ligne
 
 Site statique, sans étape de build : il suffit de servir le dossier tel quel (GitHub Pages, branche `main`, dossier racine).
+
+## Application installable (PWA)
+
+- `manifest.webmanifest` et `icons/` : nom, icônes et affichage plein écran.
+- `sw.js` : service worker qui met en cache toutes les fiches et images pour un usage hors connexion.
+- Après toute modification d'un fichier du site, régénérer le service worker pour que les appareils reçoivent la mise à jour :
+
+```bash
+python3 outils/gen_sw.py
+```
+
+L'appli affiche alors « Une nouvelle version est disponible » à ses utilisateurs.
 
 ## Source et licence des contenus
 

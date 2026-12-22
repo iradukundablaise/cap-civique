@@ -6,6 +6,13 @@
 <title>Cap civique</title>
 <meta name="description" content="Révisez l'examen civique (carte de séjour pluriannuelle et carte de résident) avec les 227 fiches de la formation civique : parcours suivi, questions officielles, recherche, notes.">
 <link rel="icon" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#141414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cap civique">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +44,9 @@ nav.main a[aria-current]{background:#fff;color:#141414}
 #sync{font-size:12px;opacity:.85;white-space:nowrap}
 .tbtn{flex:none;min-width:44px;min-height:44px;border:2px solid #fff;border-radius:8px;background:transparent;color:#fff;font-weight:700;font-size:14px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px}.tbtn:hover{background:#ffffff1f}
 @media(max-width:1260px){#sync{display:none}}
-@media(max-width:700px){.tbtn{position:absolute;top:8px;right:18px}header .wrap{position:relative}}
+.tbtn[hidden]{display:none}
+#upd{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;background:var(--ink);color:var(--on);border-radius:10px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px #0005;max-width:calc(100% - 24px)}#upd button{min-height:40px;border:2px solid var(--on);border-radius:8px;background:transparent;color:var(--on);font-weight:700;padding:4px 12px}
+@media(max-width:700px){.tbtn{position:absolute;top:8px;right:18px}#installBtn{right:118px}header .wrap{position:relative}}
 @media(max-width:700px){header .wrap{padding-block:6px}nav.main{margin-left:0;width:100%}}
 </style>
 <header><div class="wrap">
@@ -46,6 +55,7 @@ nav.main a[aria-current]{background:#fff;color:#141414}
 <a href="#accueil">Accueil</a><a href="#parcours">Parcours</a><a href="#questions">Questions officielles</a><a href="#revision">À revoir</a><a href="#recherche">Recherche</a><a href="#examen">L'examen</a><a href="#reglages">Réglages</a>
 </nav>
 <span id="sync"></span>
+<button id="installBtn" class="tbtn" type="button" hidden><span aria-hidden="true">⤓</span> Installer</button>
 <button id="themeBtn" class="tbtn" type="button" aria-label="Activer le mode sombre"></button>
 </div></header>
 
@@ -127,6 +137,7 @@ dialog::backdrop{background:#0008}
 .qbar .b{height:22px;background:var(--c);border-radius:4px}
 footer{background:var(--bg2);padding:26px 0;font-size:14px;color:var(--mute);margin-top:30px}
 </style>
+<div id="upd" hidden><span>Une nouvelle version est disponible.</span><button id="updBtn" type="button">Mettre à jour</button></div>
 <dialog id="dlg"><h2 id="dlgT" style="font-size:20px"></h2><p id="dlgM"></p><div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="dlgNo">Annuler</button><button class="btn p" id="dlgYes">Confirmer</button></div></dialog>
 <footer><div class="wrap">Contenus issus du site officiel <a href="https://formation-civique.interieur.gouv.fr/">formation-civique.interieur.gouv.fr</a> (ministère de l'Intérieur), sous <a href="https://github.com/etalab/licence-ouverte/blob/master/LO.md">licence Etalab 2.0</a>, relevés le 20/12/2026. Application de révision non officielle.</div></footer>
 
@@ -309,6 +320,7 @@ function vExam(){
 }
 function vSettings(){
   return `<div class="wrap"><div class="thead"><div><h1>Réglages</h1><p class="muted" id="syncInfo">${esc($("#sync").textContent)}</p></div></div>
+  <h2 style="margin-top:24px">Application</h2><p class="muted" id="appInfo">${esc(appStatus())}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="installBtn2" ${standalone()?"hidden":""}>Installer l'application</button></div>
   <h2 style="margin-top:24px">Apparence</h2><div class="tabs">${[["","Automatique"],["light","Clair"],["dark","Sombre"]].map(([v,l]) => `<button data-theme-set="${v}" aria-pressed="${(S.theme||"")===v}">${l}</button>`).join("")}</div>
   <h2 style="margin-top:24px">Taille du texte</h2><div class="tabs">${[15,17,19,21].map(v => `<button data-fs="${v}" aria-pressed="${S.fs===v}">${v} px</button>`).join("")}</div>
   <h2 style="margin-top:24px">Sauvegarde</h2><p class="muted">Ta progression est enregistrée automatiquement. Tu peux aussi la copier pour la garder ailleurs, puis la recoller ici.</p>
@@ -332,7 +344,7 @@ function render(){
 }
 
 document.addEventListener("click", async e => {
-  const b = e.target.closest("[data-set],[data-q],[data-ql],[data-qf],[data-reset-sub],[data-reset-theme],[data-qreset],[data-fs],[data-theme-set],[data-done],[data-ask],#rnd,#exp,#impBtn,#resetAll");
+  const b = e.target.closest("[data-set],[data-q],[data-ql],[data-qf],[data-reset-sub],[data-reset-theme],[data-qreset],[data-fs],[data-theme-set],[data-done],[data-ask],#rnd,#exp,#impBtn,#resetAll,#installBtn2");
   if (!b) return; const ds = b.dataset;
   if (ds.set){ setPage(ds.set, +ds.s); render(); toast(["Fiche réinitialisée","Fiche marquée comme lue","Ajoutée à « À revoir »"][+ds.s]); }
   else if (ds.done){ if (ps(ds.done) === 0) setPage(ds.done, 1); }
@@ -345,6 +357,7 @@ document.addEventListener("click", async e => {
   else if (ds.themeSet !== undefined){ S.theme = ds.themeSet; applyTheme(); saveLocal(); queue(); render(); }
   else if (ds.fs){ S.fs = +ds.fs; applyFs(); saveLocal(); queue(); render(); }
   else if (ds.ask){ lastQuery = ds.ask; }
+  else if (b.id === "installBtn2"){ doInstall(); }
   else if (b.id === "rnd"){ const pool = PAGES.filter(p => ps(p.id) === 2); const l = pool.length ? pool : PAGES; location.hash = "fiche-" + l[Math.floor(Math.random()*l.length)].id; }
   else if (b.id === "exp"){ try { await navigator.clipboard.writeText(JSON.stringify(S)); toast("Progression copiée"); } catch(err){ $("#imp").value = JSON.stringify(S); $("#imp").select(); toast("Copie bloquée : sélectionne le texte ci-dessous"); } }
   else if (b.id === "impBtn"){ try { const x = JSON.parse($("#imp").value); if (x.v !== 1) throw 0; merge(x); commit(); render(); toast("Progression importée"); } catch(err){ toast("Texte non reconnu"); } }
@@ -358,6 +371,38 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme
 $("#themeBtn").addEventListener("click", () => { S.theme = isDark() ? "light" : "dark"; applyTheme(); saveLocal(); queue(); if ((location.hash||"") === "#reglages") render(); });
 function applyFs(){ document.documentElement.style.setProperty("--fs", (S.fs||17) + "px"); }
 
+// ---------- application installable (PWA) ----------
+let installEvt = null, offlineReady = false;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function appStatus(){
+  if (standalone()) return "L'application est installée sur cet appareil" + (offlineReady ? " et fonctionne hors connexion." : ".");
+  return "Installe Cap civique sur ton téléphone ou ton ordinateur : elle s'ouvre comme une appli, sans barre de navigateur, et marche hors connexion." + (offlineReady ? " Les fiches sont déjà disponibles hors connexion." : "");
+}
+function showInstall(){ $("#installBtn").hidden = standalone() || !(installEvt || isIOS()); }
+async function doInstall(){
+  if (installEvt){ installEvt.prompt(); const r = await installEvt.userChoice; installEvt = null; showInstall(); if (r.outcome === "accepted") toast("Application installée"); return; }
+  if (isIOS()){ await infoBox("Installer sur iPhone ou iPad", "Dans Safari, touche le bouton Partager (carré avec une flèche vers le haut), puis « Sur l'écran d'accueil », puis « Ajouter »."); return; }
+  await infoBox("Installer l'application", "Dans Chrome ou Edge, ouvre le menu du navigateur (⋮) puis « Installer Cap civique » ou « Ajouter à l'écran d'accueil ». Sur Mac avec Safari : menu Fichier, puis « Ajouter au Dock ».");
+}
+function infoBox(t, m){ $("#dlgNo").hidden = true; $("#dlgYes").textContent = "Compris"; return confirmBox(t, m).then(v => { $("#dlgNo").hidden = false; $("#dlgYes").textContent = "Confirmer"; return v; }); }
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; showInstall(); });
+addEventListener("appinstalled", () => { installEvt = null; showInstall(); });
+$("#installBtn").addEventListener("click", doInstall);
+function initSW(){
+  try {
+    if (!("serviceWorker" in navigator) || location.protocol !== "https:" && location.hostname !== "localhost") return;
+    navigator.serviceWorker.register("sw.js").then(reg => {
+      const ask = w => { $("#upd").hidden = false; $("#updBtn").onclick = () => w.postMessage("skipWaiting"); };
+      if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
+      reg.addEventListener("updatefound", () => { const w = reg.installing; w.addEventListener("statechange", () => { if (w.state === "installed"){ if (navigator.serviceWorker.controller) ask(w); else { offlineReady = true; toast("Disponible hors connexion"); } } }); });
+      if (navigator.serviceWorker.controller) offlineReady = true;
+    }).catch(() => {});
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded){ reloaded = true; location.reload(); } });
+  } catch(e){}
+}
+
 // ---------- démarrage ----------
 async function boot(){
   loadLocal(); applyFs(); applyTheme();
@@ -368,7 +413,7 @@ async function boot(){
   } catch(e){ $("#app").innerHTML = `<div class="wrap loading"><h2>Impossible de charger les fiches</h2><p>Recharge la page.</p></div>`; return; }
   const tmp = document.createElement("div");
   for (const t of D.themes) for (const s of t.subs) for (const p of s.pages){ p._t = t; p._s = s; tmp.innerHTML = p.html.replace(/<img[^>]*>/g,"").replace(/</g," <"); p._txt = (p.obj + " " + tmp.textContent).replace(/\s+/g," "); p._n = norm(p._txt); p._nt = norm(p.name); PAGES.push(p); BYID[p.id] = p; }
-  render(); initSync();
+  render(); initSync(); initSW(); showInstall();
 }
 boot();
 }
