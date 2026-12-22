@@ -8,25 +8,26 @@
 <link rel="icon" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cap civique">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--bg2:light-dark(#f4f4f4,#1d1d1d);--ink:light-dark(#141414,#f0f0f0);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#dcdcdc,#353535);--blue:var(--ink);--bluebg:light-dark(#141414,#f0f0f0);--on:light-dark(#fff,#121212);--head:light-dark(#141414,#000);--red:var(--ink);--ok:light-dark(#141414,#f0f0f0);--warn:light-dark(#8c8c8c,#7a7a7a);--fs:17px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--bg2:light-dark(#f4f4f4,#1d1d1d);--ink:light-dark(#141414,#f0f0f0);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#dcdcdc,#353535);--blue:var(--ink);--bluebg:light-dark(#ececec,#2a2a2a);--on:var(--ink);--head:var(--bg);--red:var(--ink);--ok:light-dark(#8f8f8f,#9a9a9a);--warn:light-dark(#c2c2c2,#5c5c5c);--fs:17px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.brand{font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.1;margin:0}
 h1{font-size:clamp(28px,5vw,46px);font-weight:800}h2{font-size:24px;font-weight:800}
 a{color:var(--blue)}button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}header :focus-visible,.hero :focus-visible{outline-color:#fff}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .btn{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.btn.p{background:var(--bluebg);border-color:var(--bluebg);color:var(--on)}.btn.r{border-color:var(--line);color:var(--mute)}.btn.r:hover{border-color:var(--ink);color:var(--ink)}.btn.s{min-height:36px;padding:4px 10px;font-size:14px}
+.btn.p{background:var(--bluebg);border-color:var(--ink);color:var(--ink)}.btn.r{border-color:var(--line);color:var(--mute)}.btn.r:hover{border-color:var(--ink);color:var(--ink)}.btn.s{min-height:36px;padding:4px 10px;font-size:14px}
 .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}.bar i{display:block;background:var(--ok)}.bar i+i{background:repeating-linear-gradient(45deg,var(--warn) 0 4px,transparent 4px 7px)}
 .muted{color:var(--mute)}.small{font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -34,19 +35,21 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset
 </head>
 <body>
 <style>
-header{background:var(--head);color:#fff;position:sticky;top:0;z-index:5}
-header .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
-.brand{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.flag{display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid #fff;border-radius:6px;font:800 15px "Libre Franklin",sans-serif}.flag i{display:none}
-nav.main{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
-nav.main a{flex:none;color:#fff;text-decoration:none;padding:10px 10px;border-radius:6px;white-space:nowrap;font-weight:700;font-size:15px}
-nav.main a[aria-current]{background:#fff;color:#141414}
+header{background:var(--head);color:var(--ink);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:60px;position:relative}
+.brand{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto}
+.flag{display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:6px;font:800 15px "Libre Franklin",sans-serif}.flag i{display:none}
+nav.main{display:flex;gap:2px}
+nav.main a{flex:none;color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:6px;white-space:nowrap;font-weight:700;font-size:15px}
+nav.main a:hover{background:var(--bg2)}nav.main a[aria-current]{background:var(--bg2);box-shadow:inset 0 -3px 0 var(--ink)}
+#menuBtn{display:none}
+@media(max-width:1020px){#menuBtn{display:inline-flex}nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px #0000001f;padding:6px 12px 12px}header.open nav.main{display:flex}nav.main a{padding:14px 12px;font-size:17px;border-radius:8px}nav.main a[aria-current]{box-shadow:inset 4px 0 0 var(--ink)}}
+@media(max-width:600px){.tbtn .lbl{display:none}.brand{font-size:19px}}
 #sync{font-size:12px;opacity:.85;white-space:nowrap}
-.tbtn{flex:none;min-width:44px;min-height:44px;border:2px solid #fff;border-radius:8px;background:transparent;color:#fff;font-weight:700;font-size:14px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px}.tbtn:hover{background:#ffffff1f}
+.tbtn{flex:none;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;padding:4px 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.tbtn:hover{background:var(--bg2)}.tbtn span[aria-hidden]{font-size:18px;line-height:1}
 @media(max-width:1260px){#sync{display:none}}
 .tbtn[hidden]{display:none}
-@media(max-width:700px){.tbtn{position:absolute;top:8px;right:18px}#installBtn{right:118px}header .wrap{position:relative}}
-@media(max-width:700px){header .wrap{padding-block:6px}nav.main{margin-left:0;width:100%}}
+
 </style>
 <header><div class="wrap">
 <a class="brand" href="#accueil"><span class="flag">C</span>Cap civique</a>
@@ -54,22 +57,23 @@ nav.main a[aria-current]{background:#fff;color:#141414}
 <a href="#accueil">Accueil</a><a href="#parcours">Parcours</a><a href="#questions">Questions officielles</a><a href="#revision">À revoir</a><a href="#recherche">Recherche</a><a href="#examen">L'examen</a><a href="#reglages">Réglages</a>
 </nav>
 <span id="sync"></span>
-<button id="installBtn" class="tbtn" type="button" hidden><span aria-hidden="true">⤓</span> Installer</button>
+<button id="installBtn" class="tbtn" type="button" hidden><span aria-hidden="true">⤓</span><span class="lbl">Installer</span></button>
 <button id="themeBtn" class="tbtn" type="button" aria-label="Activer le mode sombre"></button>
+<button id="menuBtn" class="tbtn" type="button" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span><span class="lbl">Menu</span></button>
 </div></header>
 
 <style>
 main{min-height:70vh}
 .loading{padding:80px 0;text-align:center}
-.hero{background:var(--head);color:#fff;padding:34px 0 40px}
+.hero{background:var(--bg2);color:var(--ink);padding:34px 0 40px;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}
-.hero p{color:#d6d6d6;max-width:60ch}
+.hero p{color:var(--mute);max-width:60ch}
 .ring{display:grid;place-items:center;position:relative}
 .ring svg{width:min(300px,70vw);height:auto}.hero .ring circle+circle{stroke-linecap:butt}
 .ring .c{position:absolute;text-align:center}.ring .c b{font:800 52px/1 "Libre Franklin",sans-serif;display:block}
-.kpis{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0}.kpis div b{font:800 30px/1 "Libre Franklin",sans-serif;display:block}.kpis div span{font-size:14px;color:#bdbdbd}
-.hero .btn{border-color:#fff;color:#fff}.hero .btn.p{background:#fff;border-color:#fff;color:#141414}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ring svg{width:min(190px,50vw)}.ring .c b{font-size:36px}}
+.kpis{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0}.kpis div b{font:800 30px/1 "Libre Franklin",sans-serif;display:block}.kpis div span{font-size:14px;color:var(--mute)}
+.hero .btn{background:var(--bg)}.hero .btn.p{background:var(--bluebg)}
+@media(max-width:760px){.hero{padding:22px 0 28px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.kpis{gap:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero .btn{width:100%;justify-content:center}.ring svg{width:min(190px,50vw)}.ring .c b{font-size:36px}}
 .sec{padding:34px 0}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:18px}
 .tcard{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:var(--bg);border-top:6px solid var(--c)}
@@ -90,11 +94,11 @@ main{min-height:70vh}
 .plist a{display:flex;gap:12px;align-items:center;padding:12px 16px;text-decoration:none;color:inherit;min-height:52px}
 .plist a:hover{background:var(--bg2)}
 .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
-.dot.s1{background:var(--ok);border-color:var(--ok);color:var(--on)}.dot.s2{background:var(--bg);border-color:var(--ink);color:var(--ink)}
+.dot.s1{background:var(--bg2);border-color:var(--ink);color:var(--ink)}.dot.s2{background:var(--bg);border:2px dashed var(--ink);color:var(--ink)}
 .plist .t{flex:1}.plist .d{font-size:14px;color:var(--mute)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .tabs button{min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg)}
-.tabs button[aria-pressed=true]{background:var(--bluebg);color:var(--on);border-color:var(--bluebg)}
+.tabs button[aria-pressed=true]{background:var(--bluebg);color:var(--ink);border:2px solid var(--ink);font-weight:700}
 </style>
 
 <style>
@@ -115,6 +119,9 @@ main{min-height:70vh}
 .side .box{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .side textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:20px 0;margin-top:20px}
+.mbar{display:none}
+@media(max-width:900px){.mbar{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}.mbar .btn{justify-content:center;padding:6px 8px;font-size:15px}.mspace{height:76px}body:has(.mbar) .toast{bottom:86px}}
+@media(max-width:600px){.wrap{padding:0 14px}.sh>span:last-child{width:100%!important}.thead{padding-top:4px}.side .box{padding:12px}.qrow .seg{width:100%}.qrow .seg button{flex:1}.content table{font-size:14px}h1{font-size:28px}}
 .state{font-weight:700}.state.s1{color:var(--ink)}.state.s2{color:var(--mute)}
 </style>
 
@@ -124,12 +131,12 @@ main{min-height:70vh}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{min-height:40px;padding:4px 12px;border:0;background:var(--bg);font-size:14px}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed=true].k{background:var(--ok);color:var(--on);font-weight:700}.seg button[aria-pressed=true].r{background:var(--bg2);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}
+.seg button[aria-pressed=true].k{background:var(--bluebg);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}.seg button[aria-pressed=true].r{background:var(--bg2);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}
 .search{width:100%;min-height:52px;border:2px solid var(--blue);border-radius:10px;padding:10px 14px;font-size:18px;background:var(--bg)}
 .hit{padding:14px 0;border-top:1px solid var(--line)}.hit a{font-weight:700;font-size:18px}.hit mark{background:var(--line);color:var(--ink);font-weight:700}
 dialog{border:0;border-radius:14px;padding:22px;max-width:440px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
 dialog::backdrop{background:#0008}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--on);padding:10px 18px;border-radius:8px;z-index:9;font-size:15px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--bg);color:var(--ink);border:1px solid var(--ink);box-shadow:0 8px 24px #0000002e;padding:10px 18px;border-radius:8px;z-index:12;font-size:15px;max-width:calc(100% - 24px)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
 .steps div{background:var(--bg2);border-radius:10px;padding:14px}.steps b{font:800 28px "Libre Franklin",system-ui,sans-serif;display:block;color:var(--blue)}
 .qbar{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 40px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
@@ -142,7 +149,7 @@ dialog::backdrop{background:#0008}
 .opt:hover:not(:disabled){border-color:var(--ink)}
 .opt:disabled{cursor:default}
 .opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:14px}
-.opt.ok{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.opt.ok{background:var(--bluebg);border-color:var(--ink);color:var(--ink);font-weight:700}
 .opt.ko{border-style:dashed;border-color:var(--ink);color:var(--mute)}
 .opt.ko span:last-child{text-decoration:line-through}
 .fb{margin-top:18px;padding:14px 16px;border-radius:10px;background:var(--bg2);border-left:6px solid var(--ink)}
@@ -258,13 +265,13 @@ function vHome(){
   const days = Object.keys(S.days).length;
   const nx = nextUnread();
   const C = 2*Math.PI*120; let off = 0;
-  const arcs = D.themes.map((t,i) => { const [ta] = count(themePages(t)); const len = ta/n*C; const s = `<circle cx="150" cy="150" r="120" fill="none" stroke="${["#fff","#d0d0d0","#a8a8a8","#808080","#e8e8e8"][i]}" stroke-width="26" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 150 150)"/>`; off += len; return s; }).join("");
+  const arcs = D.themes.map((t,i) => { const [ta] = count(themePages(t)); const len = ta/n*C; const s = `<circle cx="150" cy="150" r="120" fill="none" stroke="${["#4a4a4a","#6e6e6e","#8f8f8f","#adadad","#c9c9c9"][i]}" stroke-width="26" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 150 150)"/>`; off += len; return s; }).join("");
   return `<section class="hero"><div class="wrap">
   <div><h1>Préparer l'examen civique, fiche après fiche</h1>
   <p>Les 227 fiches officielles de la formation civique, rangées en 5 thématiques. Lis, marque ce que tu as compris, garde de côté ce qu'il faut revoir.</p>
   <div class="kpis"><div><b>${a}</b><span>fiches lues sur ${n}</span></div><div><b>${b}</b><span>à revoir</span></div><div><b>${qk}</b><span>questions ${qList.toUpperCase()} maîtrisées sur ${qAll.length}</span></div><div><b>${D.themes.flatMap(t => t.subs).filter(s => zPassed(s.id)).length}</b><span>mini quiz réussis sur ${Object.keys(QZ).length}</span></div><div><b>${days}</b><span>jour${days>1?"s":""} de révision</span></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap">${nx ? `<a class="btn p" href="#fiche-${nx.id}">${a? "Continuer" : "Commencer"} : ${esc(nx.name)}</a>` : `<a class="btn p" href="#revision">Tout est lu : réviser</a>`}<a class="btn" href="#questions">Questions officielles</a></div></div>
-  <div class="ring"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="120" fill="none" stroke="#ffffff26" stroke-width="26"/>${arcs}</svg><div class="c"><b>${pct}%</b>du parcours</div></div>
+  <div class="ring"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="120" fill="none" stroke="var(--line)" stroke-width="26"/>${arcs}</svg><div class="c"><b>${pct}%</b>du parcours</div></div>
   </div></section>
   <section class="sec"><div class="wrap"><h2>Les 5 thématiques</h2>
   <p class="leg"><span><i></i>lue</span><span><i class="w"></i>à revoir</span><span>Le chiffre indique le nombre de questions à l'examen (sur 40).</span></p>
@@ -304,6 +311,7 @@ function vFiche(id){
   <div class="reader"><article><h1 style="font-size:clamp(26px,4vw,38px)">${esc(p.name)}</h1>
   ${p.obj ? `<div class="obj"><b>Objectif de la fiche :</b> ${esc(p.obj)}</div>` : ""}
   <div class="content">${p.html}</div>
+  <div class="mbar">${prev?`<a class="btn" href="#fiche-${prev.id}" aria-label="Fiche précédente">←</a>`:`<span></span>`}<button class="btn ${st===1?"":"p"}" data-set="${id}" data-s="${st===1?0:1}">${st===1?"✓ Lue":"J'ai compris"}</button>${next?`<a class="btn" href="#fiche-${next.id}" aria-label="Fiche suivante">→</a>`:`<span></span>`}</div><div class="mspace"></div>
   <div class="pn">${prev?`<a class="btn" href="#fiche-${prev.id}">← ${esc(prev.name)}</a>`:"<span></span>"}${next?`<a class="btn p" href="#fiche-${next.id}" data-done="${id}">${st===0?"J'ai compris, suivante":"Suivante"} → </a>`:""}</div></article>
   <aside class="side"><div class="box"><span class="state s${st}">${["Pas encore lue","Lue et comprise","À revoir"][st]}</span>
   <button class="btn p" data-set="${id}" data-s="1">✓ J'ai compris</button><button class="btn" data-set="${id}" data-s="2">! À revoir</button>
@@ -413,9 +421,15 @@ document.addEventListener("click", async e => {
 addEventListener("hashchange", render);
 const ROOT = document.documentElement, VIEWER_THEME = ROOT.dataset.theme || "";
 const isDark = () => (ROOT.dataset.theme || "") === "dark" || (!ROOT.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
-function applyTheme(){ const t = S.theme || VIEWER_THEME; if (t) ROOT.dataset.theme = t; else delete ROOT.dataset.theme; const d = isDark(), b = $("#themeBtn"); if (b){ b.innerHTML = d ? "<span aria-hidden=\"true\">☀</span> Clair" : "<span aria-hidden=\"true\">☾</span> Sombre"; b.setAttribute("aria-label", d ? "Passer en mode clair" : "Passer en mode sombre"); } }
+function applyTheme(){ const t = S.theme || VIEWER_THEME; if (t) ROOT.dataset.theme = t; else delete ROOT.dataset.theme; const d = isDark(), b = $("#themeBtn"); if (b){ b.innerHTML = d ? "<span aria-hidden=\"true\">☀</span><span class=\"lbl\">Clair</span>" : "<span aria-hidden=\"true\">☾</span><span class=\"lbl\">Sombre</span>"; b.setAttribute("aria-label", d ? "Passer en mode clair" : "Passer en mode sombre"); } }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 $("#themeBtn").addEventListener("click", () => { S.theme = isDark() ? "light" : "dark"; applyTheme(); saveLocal(); queue(); if ((location.hash||"") === "#reglages") render(); });
+const HDR = document.querySelector("header"), MB = $("#menuBtn");
+function setMenu(o){ HDR.classList.toggle("open", o); MB.setAttribute("aria-expanded", o); MB.innerHTML = o ? '<span aria-hidden="true">✕</span><span class="lbl">Fermer</span>' : '<span aria-hidden="true">☰</span><span class="lbl">Menu</span>'; }
+MB.addEventListener("click", () => setMenu(!HDR.classList.contains("open")));
+$("#nav").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && HDR.classList.contains("open")) { setMenu(false); MB.focus(); } });
+document.addEventListener("click", e => { if (HDR.classList.contains("open") && !e.composedPath().includes(HDR)) setMenu(false); });
 function applyFs(){ document.documentElement.style.setProperty("--fs", (S.fs||17) + "px"); }
 
 // ---------- application installable (PWA) ----------
