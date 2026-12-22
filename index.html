@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap civique</title>
+<meta name="description" content="Révisez l'examen civique (carte de séjour pluriannuelle et carte de résident) avec les 227 fiches de la formation civique : parcours suivi, questions officielles, recherche, notes.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--bg2:light-dark(#f4f4f4,#1d1d1d);--ink:light-dark(#141414,#f0f0f0);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#dcdcdc,#353535);--blue:var(--ink);--bluebg:light-dark(#141414,#f0f0f0);--on:light-dark(#fff,#121212);--head:light-dark(#141414,#000);--red:var(--ink);--ok:light-dark(#141414,#f0f0f0);--warn:light-dark(#8c8c8c,#7a7a7a);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,5vw,46px);font-weight:800}h2{font-size:24px;font-weight:800}
+a{color:var(--blue)}button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}header :focus-visible,.hero :focus-visible{outline-color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--blue);background:transparent;color:var(--blue);font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.p{background:var(--bluebg);border-color:var(--bluebg);color:var(--on)}.btn.r{border-color:var(--line);color:var(--mute)}.btn.r:hover{border-color:var(--ink);color:var(--ink)}.btn.s{min-height:36px;padding:4px 10px;font-size:14px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}.bar i{display:block;background:var(--ok)}.bar i+i{background:repeating-linear-gradient(45deg,var(--warn) 0 4px,transparent 4px 7px)}
+.muted{color:var(--mute)}.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--head);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.flag{display:inline-grid;place-items:center;width:28px;height:28px;border:2px solid #fff;border-radius:6px;font:800 15px "Libre Franklin",sans-serif}.flag i{display:none}
+nav.main{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
+nav.main a{flex:none;color:#fff;text-decoration:none;padding:10px 10px;border-radius:6px;white-space:nowrap;font-weight:700;font-size:15px}
+nav.main a[aria-current]{background:#fff;color:#141414}
+#sync{font-size:12px;opacity:.85;white-space:nowrap}
+.tbtn{flex:none;min-width:44px;min-height:44px;border:2px solid #fff;border-radius:8px;background:transparent;color:#fff;font-weight:700;font-size:14px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px}.tbtn:hover{background:#ffffff1f}
+@media(max-width:1260px){#sync{display:none}}
+@media(max-width:700px){.tbtn{position:absolute;top:8px;right:18px}header .wrap{position:relative}}
+@media(max-width:700px){header .wrap{padding-block:6px}nav.main{margin-left:0;width:100%}}
+</style>
+<header><div class="wrap">
+<a class="brand" href="#accueil"><span class="flag">C</span>Cap civique</a>
+<nav class="main" id="nav">
+<a href="#accueil">Accueil</a><a href="#parcours">Parcours</a><a href="#questions">Questions officielles</a><a href="#revision">À revoir</a><a href="#recherche">Recherche</a><a href="#examen">L'examen</a><a href="#reglages">Réglages</a>
+</nav>
+<span id="sync"></span>
+<button id="themeBtn" class="tbtn" type="button" aria-label="Activer le mode sombre"></button>
+</div></header>
+
+<style>
+main{min-height:70vh}
+.loading{padding:80px 0;text-align:center}
+.hero{background:var(--head);color:#fff;padding:34px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:34px;align-items:center}
+.hero p{color:#d6d6d6;max-width:60ch}
+.ring{display:grid;place-items:center;position:relative}
+.ring svg{width:min(300px,70vw);height:auto}.hero .ring circle+circle{stroke-linecap:butt}
+.ring .c{position:absolute;text-align:center}.ring .c b{font:800 52px/1 "Libre Franklin",sans-serif;display:block}
+.kpis{display:flex;gap:26px;flex-wrap:wrap;margin:22px 0}.kpis div b{font:800 30px/1 "Libre Franklin",sans-serif;display:block}.kpis div span{font-size:14px;color:#bdbdbd}
+.hero .btn{border-color:#fff;color:#fff}.hero .btn.p{background:#fff;border-color:#fff;color:#141414}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ring svg{width:min(190px,50vw)}.ring .c b{font-size:36px}}
+.sec{padding:34px 0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:18px}
+.tcard{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;background:var(--bg);border-top:6px solid var(--c)}
+.tcard h3{font-size:19px}.tcard .n{font:800 15px "Libre Franklin",system-ui,sans-serif;color:var(--c)}
+.leg{display:flex;gap:16px;font-size:14px;color:var(--mute);flex-wrap:wrap}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--ok)}.leg i.w{background:var(--warn)}
+</style>
+<main id="app"><div class="loading wrap"><h2>Chargement des fiches…</h2><p class="muted" id="ld">Préparation</p></div></main>
+
+<style>
+.crumb{font-size:14px;color:var(--mute);padding:18px 0 6px;display:flex;flex-wrap:wrap;gap:6px}.crumb a{color:var(--mute)}
+.thead{padding:10px 0 20px;border-bottom:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap;align-items:end;justify-content:space-between}
+.sub{border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+.sh{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;background:var(--bg2)}
+.sub h3{font-size:18px}
+.sub summary::-webkit-details-marker{display:none}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{border-top:1px solid var(--line)}
+.plist a{display:flex;gap:12px;align-items:center;padding:12px 16px;text-decoration:none;color:inherit;min-height:52px}
+.plist a:hover{background:var(--bg2)}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.dot.s1{background:var(--ok);border-color:var(--ok);color:var(--on)}.dot.s2{background:var(--bg);border-color:var(--ink);color:var(--ink)}
+.plist .t{flex:1}.plist .d{font-size:14px;color:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg)}
+.tabs button[aria-pressed=true]{background:var(--bluebg);color:var(--on);border-color:var(--bluebg)}
+</style>
+
+<style>
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;padding-bottom:40px}
+@media(max-width:900px){.reader{grid-template-columns:minmax(0,1fr)}}
+.obj{background:var(--bg2);border-left:6px solid var(--c,var(--blue));padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0}
+.content{max-width:72ch}
+.content h3{font-size:21px;margin:28px 0 8px;color:var(--c,var(--blue))}
+.content img{max-width:100%;height:auto;border-radius:8px;background:#fff;padding:4px}
+.content figure{margin:16px 0}
+.content table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
+.content td,.content th{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.content aside{background:var(--bg2);border-radius:10px;padding:4px 18px 10px;margin:24px 0}
+.content aside h3{font-size:17px;margin-top:14px}
+.content .src{font-size:13px;color:var(--mute)}
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:84px;align-self:start}
+@media(max-width:900px){.side{position:static}}
+.side .box{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.side textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:20px 0;margin-top:20px}
+.state{font-weight:700}.state.s1{color:var(--ink)}.state.s2{color:var(--mute)}
+</style>
+
+<style>
+.qrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.qrow .qt{flex:1 1 300px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{min-height:40px;padding:4px 12px;border:0;background:var(--bg);font-size:14px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true].k{background:var(--ok);color:var(--on);font-weight:700}.seg button[aria-pressed=true].r{background:var(--bg2);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}
+.search{width:100%;min-height:52px;border:2px solid var(--blue);border-radius:10px;padding:10px 14px;font-size:18px;background:var(--bg)}
+.hit{padding:14px 0;border-top:1px solid var(--line)}.hit a{font-weight:700;font-size:18px}.hit mark{background:var(--line);color:var(--ink);font-weight:700}
+dialog{border:0;border-radius:14px;padding:22px;max-width:440px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--on);padding:10px 18px;border-radius:8px;z-index:9;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.steps div{background:var(--bg2);border-radius:10px;padding:14px}.steps b{font:800 28px "Libre Franklin",system-ui,sans-serif;display:block;color:var(--blue)}
+.qbar{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 40px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.qbar .b{height:22px;background:var(--c);border-radius:4px}
+footer{background:var(--bg2);padding:26px 0;font-size:14px;color:var(--mute);margin-top:30px}
+</style>
+<dialog id="dlg"><h2 id="dlgT" style="font-size:20px"></h2><p id="dlgM"></p><div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="dlgNo">Annuler</button><button class="btn p" id="dlgYes">Confirmer</button></div></dialog>
+<footer><div class="wrap">Contenus issus du site officiel <a href="https://formation-civique.interieur.gouv.fr/">formation-civique.interieur.gouv.fr</a> (ministère de l'Intérieur), sous <a href="https://github.com/etalab/licence-ouverte/blob/master/LO.md">licence Etalab 2.0</a>, relevés le 20/12/2026. Application de révision non officielle.</div></footer>
+
+<script>
+{
+const COLORS = ["var(--ink)","var(--ink)","var(--ink)","var(--ink)","var(--ink)"];
+const KEY = "capcivique.v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+let D = null, PAGES = [], BYID = {}, S = blank(), qList = "csp", qFilter = "tous", lastQuery = "";
+
+function blank(){ return { v:1, p:{}, q:{}, n:{}, days:{}, last:"", fs:17, theme:"" }; }
+function loadLocal(){ try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v === 1) S = Object.assign(blank(), x); } catch(e){} }
+function saveLocal(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+// ---------- synchronisation (base de données de l'artifact, privée par personne) ----------
+let db = null, docRef = null, saving = false, dirty = false, timer = null, synced = false;
+function setSync(t){ $("#sync").textContent = t; }
+function mergeMaps(a, b){ const o = Object.assign({}, a); for (const k in b) if (!o[k] || (b[k].t||0) > (o[k].t||0)) o[k] = b[k]; return o; }
+function merge(remote){
+  S.p = mergeMaps(S.p, remote.p||{}); S.q = mergeMaps(S.q, remote.q||{}); S.n = mergeMaps(S.n, remote.n||{});
+  if ((remote.resetT||0) >= (S.resetT||0)) for (const k in (remote.days||{})) S.days[k] = Math.max(S.days[k]||0, remote.days[k]);
+  if ((remote.lastT||0) > (S.lastT||0)) { S.last = remote.last; S.lastT = remote.lastT; }
+  if ((remote.resetT||0) > (S.resetT||0)) S.resetT = remote.resetT;
+}
+async function initSync(){
+  try {
+    if (!window.claude?.use) { setSync("Progression sur cet appareil"); return; }
+    setSync("Connexion…");
+    const [d, u] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!d || !u) { setSync("Progression sur cet appareil"); return; }
+    const id = await u.id(); if (!id) { setSync("Progression sur cet appareil"); return; }
+    db = d; docRef = db.doc("data/users/" + id + "/progress");
+    const to = setTimeout(() => { if (!synced) setSync("Synchro lente…"); }, 10000);
+    const snap = await docRef.get(); clearTimeout(to);
+    if (snap.exists) { const th = S.theme; merge(snap.data()); if (snap.data().theme !== undefined && !th) S.theme = snap.data().theme; saveLocal(); applyTheme(); render(); }
+    synced = true; setSync("Progression synchronisée"); if (dirty || !snap.exists) queue();
+  } catch(e) { setSync("Progression sur cet appareil"); }
+}
+function queue(){ dirty = true; clearTimeout(timer); timer = setTimeout(flush, 1500); }
+async function flush(){
+  if (!docRef || !synced || saving || !dirty) return;
+  saving = true; dirty = false;
+  try { await docRef.set(JSON.parse(JSON.stringify(S))); setSync("Progression synchronisée"); }
+  catch(e){ setSync("Synchro en échec, enregistré sur cet appareil"); }
+  saving = false; if (dirty) queue();
+}
+function commit(){ S.days[today()] = (S.days[today()]||0) + 1; saveLocal(); queue(); }
+
+// ---------- états ----------
+const ps = id => (S.p[id] && S.p[id].s) || 0;
+function setPage(id, s){ S.p[id] = { s, t: Date.now() }; commit(); }
+const qid = (list, g, i) => list + "-" + g + "-" + i;
+const qs = id => (S.q[id] && S.q[id].s) || 0;
+function setQ(id, s){ S.q[id] = { s, t: Date.now() }; commit(); }
+function count(pages){ let a=0,b=0; for (const p of pages){ const s = ps(p.id); if (s===1) a++; else if (s===2) b++; } return [a,b,pages.length]; }
+function barHTML(a,b,n){ return `<div class="bar" role="img" aria-label="${a} lues, ${b} à revoir sur ${n}"><i style="width:${n?a/n*100:0}%"></i><i style="width:${n?b/n*100:0}%"></i></div>`; }
+const themePages = t => t.subs.flatMap(s => s.pages);
+function nextUnread(){ const i = PAGES.findIndex(p => p.id === S.last); for (let k=0;k<PAGES.length;k++){ const p = PAGES[(Math.max(i,0)+k)%PAGES.length]; if (ps(p.id)===0) return p; } return null; }
+
+// ---------- dialogue + toast ----------
+function confirmBox(title, msg){ return new Promise(res => { const d = $("#dlg"); $("#dlgT").textContent = title; $("#dlgM").textContent = msg; d.showModal(); const done = v => { d.close(); $("#dlgYes").onclick = $("#dlgNo").onclick = null; res(v); }; $("#dlgYes").onclick = () => done(true); $("#dlgNo").onclick = () => done(false); }); }
+function toast(t){ const e = document.createElement("div"); e.className = "toast"; e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2200); }
+async function resetPages(pages, label){
+  if (!await confirmBox("Réinitialiser " + label + " ?", `La progression et les notes de ${pages.length} fiche${pages.length>1?"s":""} seront effacées.`)) return;
+  const t = Date.now(); for (const p of pages){ S.p[p.id] = { s:0, t }; if (S.n[p.id]) S.n[p.id] = { x:"", t }; }
+  commit(); render(); toast("Réinitialisé");
+}
+
+// ---------- vues ----------
+function vHome(){
+  const [a,b,n] = count(PAGES); const pct = Math.round(a/n*100);
+  const qAll = D.extra[qList].groups.flatMap((g,gi) => g.q.map((_,i) => qid(qList,gi,i)));
+  const qk = qAll.filter(id => qs(id)===1).length;
+  const days = Object.keys(S.days).length;
+  const nx = nextUnread();
+  const C = 2*Math.PI*120; let off = 0;
+  const arcs = D.themes.map((t,i) => { const [ta] = count(themePages(t)); const len = ta/n*C; const s = `<circle cx="150" cy="150" r="120" fill="none" stroke="${["#fff","#d0d0d0","#a8a8a8","#808080","#e8e8e8"][i]}" stroke-width="26" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 150 150)"/>`; off += len; return s; }).join("");
+  return `<section class="hero"><div class="wrap">
+  <div><h1>Préparer l'examen civique, fiche après fiche</h1>
+  <p>Les 227 fiches officielles de la formation civique, rangées en 5 thématiques. Lis, marque ce que tu as compris, garde de côté ce qu'il faut revoir.</p>
+  <div class="kpis"><div><b>${a}</b><span>fiches lues sur ${n}</span></div><div><b>${b}</b><span>à revoir</span></div><div><b>${qk}</b><span>questions ${qList.toUpperCase()} maîtrisées sur ${qAll.length}</span></div><div><b>${days}</b><span>jour${days>1?"s":""} de révision</span></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${nx ? `<a class="btn p" href="#fiche-${nx.id}">${a? "Continuer" : "Commencer"} : ${esc(nx.name)}</a>` : `<a class="btn p" href="#revision">Tout est lu : réviser</a>`}<a class="btn" href="#questions">Questions officielles</a></div></div>
+  <div class="ring"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="120" fill="none" stroke="#ffffff26" stroke-width="26"/>${arcs}</svg><div class="c"><b>${pct}%</b>du parcours</div></div>
+  </div></section>
+  <section class="sec"><div class="wrap"><h2>Les 5 thématiques</h2>
+  <p class="leg"><span><i></i>lue</span><span><i class="w"></i>à revoir</span><span>Le chiffre indique le nombre de questions à l'examen (sur 40).</span></p>
+  <div class="tgrid">${D.themes.map((t,i) => { const [ta,tb,tn] = count(themePages(t)); return `<a class="tcard" style="--c:${COLORS[i]}" href="#theme-${t.id}"><span class="n">${t.q} questions à l'examen</span><h3>${i+1}. ${esc(t.name)}</h3><span class="muted small">${t.subs.length} sous-thèmes · ${tn} fiches · ${ta} lues${tb?` · ${tb} à revoir`:""}</span>${barHTML(ta,tb,tn)}</a>`; }).join("")}</div>
+  </div></section>`;
+}
+function vParcours(){
+  return `<div class="wrap"><div class="thead"><div><h1>Parcours</h1><p class="muted">Suis les thématiques dans l'ordre ou choisis ton point de départ.</p></div></div>
+  ${D.themes.map((t,i) => themeBlock(t,i,false)).join("")}</div>`;
+}
+function themeBlock(t, i, open){
+  const tp = themePages(t); const [a,b,n] = count(tp);
+  return `<div style="--c:${COLORS[i]};margin:26px 0"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h2 style="color:var(--c)"><a href="#theme-${t.id}" style="color:inherit;text-decoration:none">${i+1}. ${esc(t.name)}</a></h2><span class="muted small">${a}/${n} lues · ${t.q} questions à l'examen</span></div>
+  <div style="margin:8px 0 4px">${barHTML(a,b,n)}</div>
+  ${t.subs.map(s => subBlock(s, open)).join("")}</div>`;
+}
+function subBlock(s, open){
+  const [a,b,n] = count(s.pages);
+  return `<details class="sub" ${open?"open":""}><summary style="list-style:none;cursor:pointer"><div class="sh"><div><h3>${esc(s.name)}</h3><span class="muted small">${a}/${n} lues${b?` · ${b} à revoir`:""}</span></div><span style="width:160px">${barHTML(a,b,n)}</span></div></summary>
+  <ul class="plist">${s.pages.map(p => { const st = ps(p.id); return `<li><a href="#fiche-${p.id}"><span class="dot s${st}">${st===1?"✓":st===2?"!":""}</span><span class="t">${esc(p.name)}<br><span class="d">${esc(p.desc)}</span></span></a></li>`; }).join("")}</ul>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)"><a class="btn s" href="${esc(s.url)}" target="_blank" rel="noopener">Sous-thème sur le site officiel</a><button class="btn s r" data-reset-sub="${s.id}">Réinitialiser ce sous-thème</button></div></details>`;
+}
+function vTheme(id){
+  const i = D.themes.findIndex(t => t.id === id); if (i < 0) return vHome(); const t = D.themes[i];
+  const [a,b,n] = count(themePages(t));
+  return `<div class="wrap" style="--c:${COLORS[i]}"><nav class="crumb"><a href="#parcours">Parcours</a>›<span>Thématique ${i+1}</span></nav>
+  <div class="thead"><div><h1 style="color:var(--c)">${esc(t.name)}</h1><p class="muted">${t.q} questions sur 40 à l'examen · ${n} fiches · ${a} lues · ${b} à revoir</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(t.url)}" target="_blank" rel="noopener">Voir sur le site officiel</a><button class="btn r" data-reset-theme="${t.id}">Réinitialiser le thème</button></div></div>
+  ${t.subs.map(s => subBlock(s, true)).join("")}</div>`;
+}
+function vFiche(id){
+  const p = BYID[id]; if (!p) return vHome();
+  const i = PAGES.indexOf(p), prev = PAGES[i-1], next = PAGES[i+1], st = ps(id);
+  if (S.last !== id){ S.last = id; S.lastT = Date.now(); saveLocal(); queue(); }
+  const ti = D.themes.indexOf(p._t);
+  return `<div class="wrap" style="--c:${COLORS[ti]}"><nav class="crumb"><a href="#parcours">Parcours</a>›<a href="#theme-${p._t.id}">${esc(p._t.name)}</a>›<span>${esc(p._s.name)}</span></nav>
+  <div class="reader"><article><h1 style="font-size:clamp(26px,4vw,38px)">${esc(p.name)}</h1>
+  ${p.obj ? `<div class="obj"><b>Objectif de la fiche :</b> ${esc(p.obj)}</div>` : ""}
+  <div class="content">${p.html}</div>
+  <div class="pn">${prev?`<a class="btn" href="#fiche-${prev.id}">← ${esc(prev.name)}</a>`:"<span></span>"}${next?`<a class="btn p" href="#fiche-${next.id}" data-done="${id}">${st===0?"J'ai compris, suivante":"Suivante"} → </a>`:""}</div></article>
+  <aside class="side"><div class="box"><span class="state s${st}">${["Pas encore lue","Lue et comprise","À revoir"][st]}</span>
+  <button class="btn p" data-set="${id}" data-s="1">✓ J'ai compris</button><button class="btn" data-set="${id}" data-s="2">! À revoir</button>
+  <button class="btn s r" data-set="${id}" data-s="0">Réinitialiser cette fiche</button></div>
+  <div class="box"><b>Mes notes</b><textarea id="note" data-note="${id}" placeholder="Ce que je dois retenir…">${esc(S.n[id]?.x||"")}</textarea><span class="muted small">Enregistrées automatiquement.</span></div>
+  <div class="box"><a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Fiche sur le site officiel</a><a class="btn s" href="${esc(p._s.url)}" target="_blank" rel="noopener">Sous-thème officiel</a><span class="muted small">Fiche ${i+1} sur ${PAGES.length}</span></div></aside></div></div>`;
+}
+function vQuestions(){
+  const L = D.extra[qList];
+  const all = L.groups.flatMap((g,gi) => g.q.map((_,i) => qid(qList,gi,i)));
+  const k = all.filter(x => qs(x)===1).length, r = all.filter(x => qs(x)===2).length;
+  return `<div class="wrap"><div class="thead"><div><h1>Questions officielles</h1><p class="muted">Liste publiée par le ministère. À l'examen, chaque question est un QCM à 4 choix avec une seule bonne réponse ; s'y ajoutent des mises en situation non publiées.</p></div></div>
+  <div class="tabs" role="group" aria-label="Liste"><button data-ql="csp" aria-pressed="${qList==="csp"}">Carte de séjour pluriannuelle (CSP)</button><button data-ql="cr" aria-pressed="${qList==="cr"}">Carte de résident (CR)</button></div>
+  <div class="tabs" role="group" aria-label="Filtre">${[["tous","Toutes"],["0","Pas vues"],["2","À revoir"],["1","Je sais"]].map(([v,l]) => `<button data-qf="${v}" aria-pressed="${qFilter===v}">${l}</button>`).join("")}</div>
+  <p><b>${k}</b> maîtrisées · <b>${r}</b> à revoir · ${all.length} questions · <a href="${esc(L.url)}" target="_blank" rel="noopener">liste sur le site officiel</a></p>
+  ${L.groups.map((g,gi) => { const ids = g.q.map((_,i) => qid(qList,gi,i)); const gk = ids.filter(x => qs(x)===1).length, gr = ids.filter(x => qs(x)===2).length;
+   const rows = g.q.map((q,i) => [q, ids[i]]).filter(([,id]) => qFilter==="tous" || String(qs(id))===qFilter);
+   return `<section style="--c:${COLORS[gi]};margin:28px 0"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><h2 style="color:var(--c)">${esc(g.name)}</h2><span style="display:flex;gap:10px;align-items:center"><span class="muted small">${gk}/${ids.length}</span><button class="btn s r" data-qreset="${gi}">Réinitialiser</button></span></div>
+   <div style="margin:8px 0">${barHTML(gk,gr,ids.length)}</div>
+   ${rows.length ? rows.map(([q,id]) => { const s = qs(id); return `<div class="qrow"><span class="qt">${esc(q)}</span><a class="btn s" href="#recherche" data-ask="${esc(q)}">Trouver dans les fiches</a><span class="seg"><button class="k" data-q="${id}" data-s="1" aria-pressed="${s===1}">Je sais</button><button class="r" data-q="${id}" data-s="2" aria-pressed="${s===2}">À revoir</button></span></div>`; }).join("") : `<p class="muted">Aucune question dans ce filtre.</p>`}</section>`; }).join("")}</div>`;
+}
+function vRevision(){
+  const rev = PAGES.filter(p => ps(p.id)===2);
+  const qr = ["csp","cr"].flatMap(l => D.extra[l].groups.flatMap((g,gi) => g.q.map((q,i) => [l,q,qid(l,gi,i)]))).filter(([,,id]) => qs(id)===2);
+  const noted = PAGES.filter(p => S.n[p.id]?.x);
+  return `<div class="wrap"><div class="thead"><div><h1>À revoir</h1><p class="muted">Tout ce que tu as mis de côté, au même endroit.</p></div><button class="btn p" id="rnd">Fiche au hasard</button></div>
+  <h2 style="margin-top:24px">Fiches (${rev.length})</h2>${rev.length ? `<ul class="plist">${rev.map(p => `<li><a href="#fiche-${p.id}"><span class="dot s2">!</span><span class="t">${esc(p.name)}<br><span class="d">${esc(p._t.name)} › ${esc(p._s.name)}</span></span></a></li>`).join("")}</ul>` : `<p class="muted">Aucune fiche à revoir. Sur une fiche, appuie sur « À revoir » pour la retrouver ici.</p>`}
+  <h2 style="margin-top:28px">Questions (${qr.length})</h2>${qr.length ? qr.map(([l,q,id]) => `<div class="qrow"><span class="qt">${esc(q)} <span class="muted small">${l.toUpperCase()}</span></span><span class="seg"><button class="k" data-q="${id}" data-s="1" aria-pressed="false">Je sais</button><button class="r" data-q="${id}" data-s="2" aria-pressed="true">À revoir</button></span></div>`).join("") : `<p class="muted">Aucune question à revoir.</p>`}
+  <h2 style="margin-top:28px">Mes notes (${noted.length})</h2>${noted.map(p => `<div class="hit"><a href="#fiche-${p.id}">${esc(p.name)}</a><p style="white-space:pre-wrap;margin:6px 0 0">${esc(S.n[p.id].x)}</p></div>`).join("") || `<p class="muted">Pas encore de notes.</p>`}</div>`;
+}
+function vSearch(){
+  return `<div class="wrap"><div class="thead"><div><h1>Recherche</h1><p class="muted">Dans le texte des 227 fiches.</p></div></div>
+  <p><input class="search" id="q" type="search" placeholder="Ex. : laïcité, 14 juillet, Sénat, carte vitale…" value="${esc(lastQuery)}" autocomplete="off"></p><div id="res"></div></div>`;
+}
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const STOP = new Set("le la les un une des de du d l a au aux et ou en est sont quel quelle quels quelles qui que quoi dans par pour sur avec ce cette ces se sa son ses on il elle peut doit faut qu c s n ne pas plus ont etre avoir".split(" "));
+function doSearch(){
+  const q = $("#q").value.trim(); lastQuery = q; const box = $("#res"); if (!box) return;
+  const words = norm(q).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !STOP.has(w));
+  if (!words.length){ box.innerHTML = `<p class="muted">Tape un mot ou colle une question officielle.</p>`; return; }
+  const hits = PAGES.map(p => { let sc = 0; for (const w of words){ const c = p._n.split(w).length - 1; const tc = p._nt.includes(w) ? 8 : 0; if (c || tc) sc += Math.min(c,6) + tc + 3; } return [sc,p]; }).filter(h => h[0] > 0).sort((a,b) => b[0]-a[0]).slice(0,30);
+  box.innerHTML = `<p class="muted">${hits.length} fiche${hits.length>1?"s":""}${hits.length===30?" (les 30 plus pertinentes)":""}</p>` + hits.map(([,p]) => {
+    const i = Math.max(0, p._n.indexOf(words.find(w => p._n.includes(w)) || words[0]));
+    let snip = p._txt.slice(Math.max(0,i-90), i+170); snip = esc(snip);
+    for (const w of words){ snip = snip.replace(new RegExp("(" + w.split("").map(ch => "[" + ch + ch.toUpperCase() + "àâäéèêëîïôöùûüç".split("").filter(x => norm(x)===ch).join("") + "]").join("") + ")","g"), "<mark>$1</mark>"); }
+    return `<div class="hit"><a href="#fiche-${p.id}">${esc(p.name)}</a> <span class="dot s${ps(p.id)}" style="display:inline-grid;width:16px;height:16px;vertical-align:middle"></span><div class="muted small">${esc(p._t.name)} › ${esc(p._s.name)}</div><p style="margin:6px 0 0">…${snip}…</p></div>`; }).join("");
+}
+function vExam(){
+  const tot = D.themes.reduce((a,t) => a + t.q, 0);
+  return `<div class="wrap"><div class="thead"><div><h1>L'examen civique</h1><p class="muted">Ce qu'il faut savoir avant de s'inscrire.</p></div><a class="btn" href="${esc(D.extra.info.url)}" target="_blank" rel="noopener">Page officielle</a></div>
+  <div class="steps"><div><b>40</b>questions (QCM)</div><div><b>45 min</b>de durée</div><div><b>32/40</b>pour réussir (80 %)</div><div><b>4 choix</b>une seule bonne réponse</div></div>
+  <h2 style="margin:26px 0 10px">Répartition des questions</h2>
+  ${D.themes.map((t,i) => `<div class="qbar" style="--c:${COLORS[i]}"><span>${esc(t.name)}</span><span><span class="b" style="display:block;width:${t.q/11*100}%"></span></span><b>${t.q}</b></div>`).join("")}
+  <p class="muted small">Total : ${tot} questions, dont des mises en situation non publiées.</p>
+  <h2 style="margin:26px 0 10px">Informations officielles</h2><div class="content">${D.extra.info.html}</div></div>`;
+}
+function vSettings(){
+  return `<div class="wrap"><div class="thead"><div><h1>Réglages</h1><p class="muted" id="syncInfo">${esc($("#sync").textContent)}</p></div></div>
+  <h2 style="margin-top:24px">Apparence</h2><div class="tabs">${[["","Automatique"],["light","Clair"],["dark","Sombre"]].map(([v,l]) => `<button data-theme-set="${v}" aria-pressed="${(S.theme||"")===v}">${l}</button>`).join("")}</div>
+  <h2 style="margin-top:24px">Taille du texte</h2><div class="tabs">${[15,17,19,21].map(v => `<button data-fs="${v}" aria-pressed="${S.fs===v}">${v} px</button>`).join("")}</div>
+  <h2 style="margin-top:24px">Sauvegarde</h2><p class="muted">Ta progression est enregistrée automatiquement. Tu peux aussi la copier pour la garder ailleurs, puis la recoller ici.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="exp">Copier ma progression</button></div>
+  <p><textarea id="imp" style="width:100%;min-height:90px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px" placeholder="Colle ici une progression copiée…"></textarea></p><button class="btn" id="impBtn">Importer</button>
+  <h2 style="margin-top:28px">Tout réinitialiser</h2><p class="muted">Efface les fiches lues, les questions cochées et les notes.</p><button class="btn r" id="resetAll">Tout réinitialiser</button></div>`;
+}
+
+// ---------- routeur ----------
+function render(){
+  if (!D) return;
+  const h = location.hash.slice(1) || "accueil"; let html, nav = h;
+  if (h.startsWith("fiche-")) { html = vFiche(h.slice(6)); nav = "parcours"; }
+  else if (h.startsWith("theme-")) { html = vTheme(h.slice(6)); nav = "parcours"; }
+  else html = ({ parcours: vParcours, questions: vQuestions, revision: vRevision, recherche: vSearch, examen: vExam, reglages: vSettings }[h] || vHome)();
+  const y = render._h === h ? scrollY : 0; render._h = h;
+  $("#app").innerHTML = html; scrollTo(0, y);
+  for (const a of document.querySelectorAll("#nav a")) a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + (["accueil","parcours","questions","revision","recherche","examen","reglages"].includes(nav) ? nav : "accueil"));
+  if (h === "recherche") { $("#q").addEventListener("input", doSearch); doSearch(); if (!lastQuery) $("#q").focus(); }
+  const note = $("#note"); if (note) { let nt; note.addEventListener("input", () => { clearTimeout(nt); nt = setTimeout(() => { S.n[note.dataset.note] = { x: note.value, t: Date.now() }; saveLocal(); queue(); }, 600); }); }
+}
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-set],[data-q],[data-ql],[data-qf],[data-reset-sub],[data-reset-theme],[data-qreset],[data-fs],[data-theme-set],[data-done],[data-ask],#rnd,#exp,#impBtn,#resetAll");
+  if (!b) return; const ds = b.dataset;
+  if (ds.set){ setPage(ds.set, +ds.s); render(); toast(["Fiche réinitialisée","Fiche marquée comme lue","Ajoutée à « À revoir »"][+ds.s]); }
+  else if (ds.done){ if (ps(ds.done) === 0) setPage(ds.done, 1); }
+  else if (ds.q){ setQ(ds.q, qs(ds.q) === +ds.s ? 0 : +ds.s); render(); }
+  else if (ds.ql){ qList = ds.ql; render(); }
+  else if (ds.qf){ qFilter = ds.qf; render(); }
+  else if (ds.resetSub){ const s = D.themes.flatMap(t => t.subs).find(x => x.id === ds.resetSub); resetPages(s.pages, "le sous-thème « " + s.name + " »"); }
+  else if (ds.resetTheme){ const t = D.themes.find(x => x.id === ds.resetTheme); resetPages(themePages(t), "la thématique « " + t.name + " »"); }
+  else if (ds.qreset){ const g = D.extra[qList].groups[+ds.qreset]; if (await confirmBox("Réinitialiser ces questions ?", `${g.q.length} questions « ${g.name} » (${qList.toUpperCase()}) repasseront en « pas vues ».`)){ const t = Date.now(); g.q.forEach((_,i) => S.q[qid(qList,+ds.qreset,i)] = { s:0, t }); commit(); render(); } }
+  else if (ds.themeSet !== undefined){ S.theme = ds.themeSet; applyTheme(); saveLocal(); queue(); render(); }
+  else if (ds.fs){ S.fs = +ds.fs; applyFs(); saveLocal(); queue(); render(); }
+  else if (ds.ask){ lastQuery = ds.ask; }
+  else if (b.id === "rnd"){ const pool = PAGES.filter(p => ps(p.id) === 2); const l = pool.length ? pool : PAGES; location.hash = "fiche-" + l[Math.floor(Math.random()*l.length)].id; }
+  else if (b.id === "exp"){ try { await navigator.clipboard.writeText(JSON.stringify(S)); toast("Progression copiée"); } catch(err){ $("#imp").value = JSON.stringify(S); $("#imp").select(); toast("Copie bloquée : sélectionne le texte ci-dessous"); } }
+  else if (b.id === "impBtn"){ try { const x = JSON.parse($("#imp").value); if (x.v !== 1) throw 0; merge(x); commit(); render(); toast("Progression importée"); } catch(err){ toast("Texte non reconnu"); } }
+  else if (b.id === "resetAll"){ if (await confirmBox("Tout réinitialiser ?", "Toutes les fiches, questions et notes seront remises à zéro, sur tous tes appareils.")){ const t = Date.now(); for (const p of PAGES){ S.p[p.id] = { s:0, t }; S.n[p.id] = { x:"", t }; } for (const k in S.q) S.q[k] = { s:0, t }; S.days = {}; S.resetT = t; commit(); render(); toast("Tout est réinitialisé"); } }
+});
+addEventListener("hashchange", render);
+const ROOT = document.documentElement, VIEWER_THEME = ROOT.dataset.theme || "";
+const isDark = () => (ROOT.dataset.theme || "") === "dark" || (!ROOT.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+function applyTheme(){ const t = S.theme || VIEWER_THEME; if (t) ROOT.dataset.theme = t; else delete ROOT.dataset.theme; const d = isDark(), b = $("#themeBtn"); if (b){ b.innerHTML = d ? "<span aria-hidden=\"true\">☀</span> Clair" : "<span aria-hidden=\"true\">☾</span> Sombre"; b.setAttribute("aria-label", d ? "Passer en mode clair" : "Passer en mode sombre"); } }
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+$("#themeBtn").addEventListener("click", () => { S.theme = isDark() ? "light" : "dark"; applyTheme(); saveLocal(); queue(); if ((location.hash||"") === "#reglages") render(); });
+function applyFs(){ document.documentElement.style.setProperty("--fs", (S.fs||17) + "px"); }
+
+// ---------- démarrage ----------
+async function boot(){
+  loadLocal(); applyFs(); applyTheme();
+  try {
+    const r = await fetch("data.json"); const rd = r.body.getReader(); const parts = []; let got = 0;
+    for (;;){ const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; $("#ld").textContent = Math.round(got/1024) + " Ko reçus"; }
+    D = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  } catch(e){ $("#app").innerHTML = `<div class="wrap loading"><h2>Impossible de charger les fiches</h2><p>Recharge la page.</p></div>`; return; }
+  const tmp = document.createElement("div");
+  for (const t of D.themes) for (const s of t.subs) for (const p of s.pages){ p._t = t; p._s = s; tmp.innerHTML = p.html.replace(/<img[^>]*>/g,"").replace(/</g," <"); p._txt = (p.obj + " " + tmp.textContent).replace(/\s+/g," "); p._n = norm(p._txt); p._nt = norm(p.name); PAGES.push(p); BYID[p.id] = p; }
+  render(); initSync();
+}
+boot();
+}
+</script>
+</body>
+</html>
