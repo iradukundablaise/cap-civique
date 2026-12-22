@@ -1,7 +1,7 @@
 """Régénère sw.js (liste des fichiers à mettre en cache + version).
 À lancer depuis la racine du dépôt après chaque modification : python3 outils/gen_sw.py"""
 import os, hashlib, json
-CORE = ["./", "index.html", "data.json", "manifest.webmanifest", "favicon.svg", "apple-touch-icon.png",
+CORE = ["./", "index.html", "data.json", "quiz.json", "manifest.webmanifest", "favicon.svg", "apple-touch-icon.png",
         "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"]
 IMAGES = sorted("img/" + f for f in os.listdir("img"))
 h = hashlib.sha1()

@@ -134,6 +134,21 @@ dialog::backdrop{background:#0008}
 .steps div{background:var(--bg2);border-radius:10px;padding:14px}.steps b{font:800 28px "Libre Franklin",system-ui,sans-serif;display:block;color:var(--blue)}
 .qbar{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 40px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
 .qbar .b{height:22px;background:var(--c);border-radius:4px}
+.quiz{max-width:760px;margin:0 auto;padding-bottom:40px}
+.qprog{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin:18px 0 8px}
+.qq{font:800 clamp(22px,3.4vw,28px)/1.25 "Libre Franklin",system-ui,sans-serif;margin:14px 0 20px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);display:flex;gap:12px;align-items:center;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.ok{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.opt.ko{border-style:dashed;border-color:var(--ink);color:var(--mute)}
+.opt.ko span:last-child{text-decoration:line-through}
+.fb{margin-top:18px;padding:14px 16px;border-radius:10px;background:var(--bg2);border-left:6px solid var(--ink)}
+.score{font:800 64px/1 "Libre Franklin",system-ui,sans-serif;margin:20px 0 6px}
+.qbtn{display:inline-flex}
+.zs{font-size:14px;color:var(--mute)}
 footer{background:var(--bg2);padding:26px 0;font-size:14px;color:var(--mute);margin-top:30px}
 </style>
 <dialog id="dlg"><h2 id="dlgT" style="font-size:20px"></h2><p id="dlgM"></p><div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="dlgNo">Annuler</button><button class="btn p" id="dlgYes">Confirmer</button></div></dialog>
@@ -146,9 +161,9 @@ const KEY = "capcivique.v1";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
-let D = null, PAGES = [], BYID = {}, S = blank(), qList = "csp", qFilter = "tous", lastQuery = "";
+let D = null, QZ = {}, RUN = null, PAGES = [], BYID = {}, S = blank(), qList = "csp", qFilter = "tous", lastQuery = "";
 
-function blank(){ return { v:1, p:{}, q:{}, n:{}, days:{}, last:"", fs:17, theme:"" }; }
+function blank(){ return { v:1, p:{}, q:{}, n:{}, days:{}, last:"", fs:17, theme:"", z:{} }; }
 function loadLocal(){ try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v === 1) S = Object.assign(blank(), x); } catch(e){} }
 function saveLocal(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
@@ -157,7 +172,7 @@ let db = null, docRef = null, saving = false, dirty = false, timer = null, synce
 function setSync(t){ $("#sync").textContent = t; }
 function mergeMaps(a, b){ const o = Object.assign({}, a); for (const k in b) if (!o[k] || (b[k].t||0) > (o[k].t||0)) o[k] = b[k]; return o; }
 function merge(remote){
-  S.p = mergeMaps(S.p, remote.p||{}); S.q = mergeMaps(S.q, remote.q||{}); S.n = mergeMaps(S.n, remote.n||{});
+  S.p = mergeMaps(S.p, remote.p||{}); S.q = mergeMaps(S.q, remote.q||{}); S.n = mergeMaps(S.n, remote.n||{}); S.z = mergeMaps(S.z||{}, remote.z||{});
   if ((remote.resetT||0) >= (S.resetT||0)) for (const k in (remote.days||{})) S.days[k] = Math.max(S.days[k]||0, remote.days[k]);
   if ((remote.lastT||0) > (S.lastT||0)) { S.last = remote.last; S.lastT = remote.lastT; }
   if ((remote.resetT||0) > (S.resetT||0)) S.resetT = remote.resetT;
@@ -203,10 +218,39 @@ function toast(t){ const e = document.createElement("div"); e.className = "toast
 async function resetPages(pages, label){
   if (!await confirmBox("Réinitialiser " + label + " ?", `La progression et les notes de ${pages.length} fiche${pages.length>1?"s":""} seront effacées.`)) return;
   const t = Date.now(); for (const p of pages){ S.p[p.id] = { s:0, t }; if (S.n[p.id]) S.n[p.id] = { x:"", t }; }
+  for (const s of D.themes.flatMap(x => x.subs)) if (s.pages.some(p => pages.includes(p)) && S.z?.[s.id]) S.z[s.id] = { b:-1, l:-1, n:0, t };
   commit(); render(); toast("Réinitialisé");
 }
 
 // ---------- vues ----------
+const zDone = id => (S.z?.[id]?.b ?? -1) >= 0 && S.z[id].n > 0;
+const zPassed = id => zDone(id) && S.z[id].b / S.z[id].n >= 0.8;
+const zLabel = id => zDone(id) ? `<span class="zs">Meilleur score : <b>${S.z[id].b}/${S.z[id].n}</b>${zPassed(id) ? " ✓" : ""}</span>` : `<span class="zs">Pas encore fait</span>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function startQuiz(sid){ const qs = QZ[sid] || []; RUN = { sid, qs: shuffle(qs.map((q, i) => i)).map(i => ({ ...qs[i], o: shuffle([0,1,2,3]) })), i: 0, pick: null, score: 0, wrong: [] }; }
+function vQuiz(sid){
+  const sub = D.themes.flatMap(t => t.subs).find(s => s.id === sid); if (!sub || !QZ[sid]) return vHome();
+  const ti = D.themes.findIndex(t => t.subs.includes(sub)), th = D.themes[ti];
+  if (!RUN || RUN.sid !== sid) startQuiz(sid);
+  const R = RUN, n = R.qs.length, head = `<nav class="crumb"><a href="#parcours">Parcours</a>›<a href="#theme-${th.id}">${esc(th.name)}</a>›<span>${esc(sub.name)}</span></nav>`;
+  if (R.i >= n){
+    const pct = Math.round(R.score / n * 100), ok = pct >= 80;
+    return `<div class="wrap"><div class="quiz">${head}<h1>Mini quiz terminé</h1><div class="score">${R.score}/${n}</div>
+    <p style="font-size:19px"><b>${ok ? "Bravo, c'est le niveau attendu à l'examen (80 %)." : "Encore un effort : l'examen demande 80 % de bonnes réponses."}</b></p>
+    <p class="muted">Meilleur score sur ce sous-thème : ${S.z[sid]?.b ?? R.score}/${n}</p>
+    ${R.wrong.length ? `<h2 style="margin-top:26px">À revoir</h2>${R.wrong.map(w => `<div class="hit"><b>${esc(w.q)}</b><p style="margin:6px 0">Bonne réponse : ${esc(w.a[0])}</p>${BYID[w.f] ? `<a href="#fiche-${w.f}">Revoir la fiche « ${esc(BYID[w.f].name)} »</a>` : ""}</div>`).join("")}
+    <p><button class="btn" id="qflag">Mettre ces fiches dans « À revoir »</button></p>` : ""}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn p" id="qagain">Recommencer</button><a class="btn" href="#theme-${th.id}">Retour à la thématique</a></div></div></div>`;
+  }
+  const q = R.qs[R.i], done = R.pick !== null, good = done && q.o[R.pick] === 0;
+  return `<div class="wrap"><div class="quiz">${head}<div class="qprog"><span>Mini quiz · ${esc(sub.name)}</span><span>Question ${R.i + 1} sur ${n} · ${R.score} bonne${R.score > 1 ? "s" : ""} réponse${R.score > 1 ? "s" : ""}</span></div>
+  ${barHTML(R.i + (done ? 1 : 0), 0, n)}
+  <p class="qq">${esc(q.q)}</p>
+  <div class="opts">${q.o.map((k, j) => { const cls = done ? (k === 0 ? "ok" : j === R.pick ? "ko" : "") : ""; return `<button class="opt ${cls}" data-opt="${j}" ${done ? "disabled" : ""}><span class="k">${done && k === 0 ? "✓" : done && j === R.pick ? "✗" : "ABCD"[j]}</span><span>${esc(q.a[k])}</span></button>`; }).join("")}</div>
+  ${done ? `<div class="fb" role="status"><b>${good ? "Bonne réponse !" : "Pas tout à fait."}</b> ${esc(q.e)}${BYID[q.f] ? `<br><a href="#fiche-${q.f}">Revoir la fiche « ${esc(BYID[q.f].name)} »</a>` : ""}</div>
+  <p style="margin-top:18px"><button class="btn p" id="qnext">${R.i + 1 < n ? "Question suivante →" : "Voir mon résultat"}</button></p>` : ""}
+  </div></div>`;
+}
 function vHome(){
   const [a,b,n] = count(PAGES); const pct = Math.round(a/n*100);
   const qAll = D.extra[qList].groups.flatMap((g,gi) => g.q.map((_,i) => qid(qList,gi,i)));
@@ -218,7 +262,7 @@ function vHome(){
   return `<section class="hero"><div class="wrap">
   <div><h1>Préparer l'examen civique, fiche après fiche</h1>
   <p>Les 227 fiches officielles de la formation civique, rangées en 5 thématiques. Lis, marque ce que tu as compris, garde de côté ce qu'il faut revoir.</p>
-  <div class="kpis"><div><b>${a}</b><span>fiches lues sur ${n}</span></div><div><b>${b}</b><span>à revoir</span></div><div><b>${qk}</b><span>questions ${qList.toUpperCase()} maîtrisées sur ${qAll.length}</span></div><div><b>${days}</b><span>jour${days>1?"s":""} de révision</span></div></div>
+  <div class="kpis"><div><b>${a}</b><span>fiches lues sur ${n}</span></div><div><b>${b}</b><span>à revoir</span></div><div><b>${qk}</b><span>questions ${qList.toUpperCase()} maîtrisées sur ${qAll.length}</span></div><div><b>${D.themes.flatMap(t => t.subs).filter(s => zPassed(s.id)).length}</b><span>mini quiz réussis sur ${Object.keys(QZ).length}</span></div><div><b>${days}</b><span>jour${days>1?"s":""} de révision</span></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap">${nx ? `<a class="btn p" href="#fiche-${nx.id}">${a? "Continuer" : "Commencer"} : ${esc(nx.name)}</a>` : `<a class="btn p" href="#revision">Tout est lu : réviser</a>`}<a class="btn" href="#questions">Questions officielles</a></div></div>
   <div class="ring"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="120" fill="none" stroke="#ffffff26" stroke-width="26"/>${arcs}</svg><div class="c"><b>${pct}%</b>du parcours</div></div>
   </div></section>
@@ -239,9 +283,9 @@ function themeBlock(t, i, open){
 }
 function subBlock(s, open){
   const [a,b,n] = count(s.pages);
-  return `<details class="sub" ${open?"open":""}><summary style="list-style:none;cursor:pointer"><div class="sh"><div><h3>${esc(s.name)}</h3><span class="muted small">${a}/${n} lues${b?` · ${b} à revoir`:""}</span></div><span style="width:160px">${barHTML(a,b,n)}</span></div></summary>
+  return `<details class="sub" ${open?"open":""}><summary style="list-style:none;cursor:pointer"><div class="sh"><div><h3>${esc(s.name)}</h3><span class="muted small">${a}/${n} lues${b?` · ${b} à revoir`:""}${zDone(s.id) ? ` · quiz ${S.z[s.id].b}/${S.z[s.id].n}` : ""}</span></div><span style="width:160px">${barHTML(a,b,n)}</span></div></summary>
   <ul class="plist">${s.pages.map(p => { const st = ps(p.id); return `<li><a href="#fiche-${p.id}"><span class="dot s${st}">${st===1?"✓":st===2?"!":""}</span><span class="t">${esc(p.name)}<br><span class="d">${esc(p.desc)}</span></span></a></li>`; }).join("")}</ul>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)"><a class="btn s" href="${esc(s.url)}" target="_blank" rel="noopener">Sous-thème sur le site officiel</a><button class="btn s r" data-reset-sub="${s.id}">Réinitialiser ce sous-thème</button></div></details>`;
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-top:1px solid var(--line)">${QZ[s.id] ? `<a class="btn s p" href="#quiz-${s.id}">Mini quiz · ${QZ[s.id].length} questions</a>${zLabel(s.id)}` : ""}<a class="btn s" href="${esc(s.url)}" target="_blank" rel="noopener">Sous-thème sur le site officiel</a><button class="btn s r" data-reset-sub="${s.id}">Réinitialiser ce sous-thème</button></div></details>`;
 }
 function vTheme(id){
   const i = D.themes.findIndex(t => t.id === id); if (i < 0) return vHome(); const t = D.themes[i];
@@ -333,6 +377,7 @@ function render(){
   const h = location.hash.slice(1) || "accueil"; let html, nav = h;
   if (h.startsWith("fiche-")) { html = vFiche(h.slice(6)); nav = "parcours"; }
   else if (h.startsWith("theme-")) { html = vTheme(h.slice(6)); nav = "parcours"; }
+  else if (h.startsWith("quiz-")) { if (render._h !== h) RUN = null; html = vQuiz(h.slice(5)); nav = "parcours"; }
   else html = ({ parcours: vParcours, questions: vQuestions, revision: vRevision, recherche: vSearch, examen: vExam, reglages: vSettings }[h] || vHome)();
   const y = render._h === h ? scrollY : 0; render._h = h;
   $("#app").innerHTML = html; scrollTo(0, y);
@@ -342,7 +387,7 @@ function render(){
 }
 
 document.addEventListener("click", async e => {
-  const b = e.target.closest("[data-set],[data-q],[data-ql],[data-qf],[data-reset-sub],[data-reset-theme],[data-qreset],[data-fs],[data-theme-set],[data-done],[data-ask],#rnd,#exp,#impBtn,#resetAll,#installBtn2");
+  const b = e.target.closest("[data-set],[data-q],[data-ql],[data-qf],[data-reset-sub],[data-reset-theme],[data-qreset],[data-fs],[data-theme-set],[data-done],[data-ask],[data-opt],#qnext,#qagain,#qflag,#rnd,#exp,#impBtn,#resetAll,#installBtn2");
   if (!b) return; const ds = b.dataset;
   if (ds.set){ setPage(ds.set, +ds.s); render(); toast(["Fiche réinitialisée","Fiche marquée comme lue","Ajoutée à « À revoir »"][+ds.s]); }
   else if (ds.done){ if (ps(ds.done) === 0) setPage(ds.done, 1); }
@@ -356,10 +401,14 @@ document.addEventListener("click", async e => {
   else if (ds.fs){ S.fs = +ds.fs; applyFs(); saveLocal(); queue(); render(); }
   else if (ds.ask){ lastQuery = ds.ask; }
   else if (b.id === "installBtn2"){ doInstall(); }
+  else if (ds.opt !== undefined && RUN && RUN.pick === null){ RUN.pick = +ds.opt; const q = RUN.qs[RUN.i]; if (q.o[RUN.pick] === 0) RUN.score++; else RUN.wrong.push(q); render(); }
+  else if (b.id === "qnext" && RUN){ RUN.i++; RUN.pick = null; if (RUN.i >= RUN.qs.length){ const prev = S.z[RUN.sid]; S.z[RUN.sid] = { b: Math.max(RUN.score, prev && prev.n ? prev.b : -1), l: RUN.score, n: RUN.qs.length, t: Date.now() }; commit(); } render(); scrollTo(0,0); }
+  else if (b.id === "qagain" && RUN){ startQuiz(RUN.sid); render(); scrollTo(0,0); }
+  else if (b.id === "qflag" && RUN){ const ids = [...new Set(RUN.wrong.map(w => w.f).filter(f => BYID[f]))]; for (const f of ids) if (ps(f) !== 2) S.p[f] = { s:2, t: Date.now() }; commit(); toast(ids.length + " fiche" + (ids.length > 1 ? "s ajoutées" : " ajoutée") + " à « À revoir »"); }
   else if (b.id === "rnd"){ const pool = PAGES.filter(p => ps(p.id) === 2); const l = pool.length ? pool : PAGES; location.hash = "fiche-" + l[Math.floor(Math.random()*l.length)].id; }
   else if (b.id === "exp"){ try { await navigator.clipboard.writeText(JSON.stringify(S)); toast("Progression copiée"); } catch(err){ $("#imp").value = JSON.stringify(S); $("#imp").select(); toast("Copie bloquée : sélectionne le texte ci-dessous"); } }
   else if (b.id === "impBtn"){ try { const x = JSON.parse($("#imp").value); if (x.v !== 1) throw 0; merge(x); commit(); render(); toast("Progression importée"); } catch(err){ toast("Texte non reconnu"); } }
-  else if (b.id === "resetAll"){ if (await confirmBox("Tout réinitialiser ?", "Toutes les fiches, questions et notes seront remises à zéro, sur tous tes appareils.")){ const t = Date.now(); for (const p of PAGES){ S.p[p.id] = { s:0, t }; S.n[p.id] = { x:"", t }; } for (const k in S.q) S.q[k] = { s:0, t }; S.days = {}; S.resetT = t; commit(); render(); toast("Tout est réinitialisé"); } }
+  else if (b.id === "resetAll"){ if (await confirmBox("Tout réinitialiser ?", "Toutes les fiches, questions et notes seront remises à zéro, sur tous tes appareils.")){ const t = Date.now(); for (const p of PAGES){ S.p[p.id] = { s:0, t }; S.n[p.id] = { x:"", t }; } for (const k in S.q) S.q[k] = { s:0, t }; S.days = {}; for (const k in (S.z||{})) S.z[k] = { b:-1, l:-1, n:0, t }; S.resetT = t; commit(); render(); toast("Tout est réinitialisé"); } }
 });
 addEventListener("hashchange", render);
 const ROOT = document.documentElement, VIEWER_THEME = ROOT.dataset.theme || "";
@@ -405,6 +454,7 @@ async function boot(){
     for (;;){ const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; $("#ld").textContent = Math.round(got/1024) + " Ko reçus"; }
     D = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
   } catch(e){ $("#app").innerHTML = `<div class="wrap loading"><h2>Impossible de charger les fiches</h2><p>Recharge la page.</p></div>`; return; }
+  try { QZ = await (await fetch("quiz.json")).json(); } catch(e){ QZ = {}; }
   const tmp = document.createElement("div");
   for (const t of D.themes) for (const s of t.subs) for (const p of s.pages){ p._t = t; p._s = s; tmp.innerHTML = p.html.replace(/<img[^>]*>/g,"").replace(/</g," <"); p._txt = (p.obj + " " + tmp.textContent).replace(/\s+/g," "); p._n = norm(p._txt); p._nt = norm(p.name); PAGES.push(p); BYID[p.id] = p; }
   render(); initSync(); initSW(); showInstall();

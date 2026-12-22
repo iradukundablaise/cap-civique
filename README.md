@@ -4,6 +4,7 @@ Application web de révision pour l'examen civique français (carte de séjour p
 
 - Les 227 fiches de la formation civique, classées par thématique et sous-thème, avec leurs images et un lien vers la page officielle
 - Parcours suivi : fiches lues ou à revoir, reprise là où on s'est arrêté, réinitialisation d'une fiche, d'un sous-thème ou d'une thématique
+- Un mini quiz par sous-thème (124 questions à choix multiples, 4 propositions, correction expliquée et lien vers la fiche), avec le meilleur score enregistré
 - Questions officielles CSP et CR à cocher (« Je sais » / « À revoir »)
 - Recherche dans le texte des fiches, notes personnelles, mode clair ou sombre
 
